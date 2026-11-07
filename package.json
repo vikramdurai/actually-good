@@ -1,0 +1,14 @@
+{
+  "name": "actually-good",
+  "private": true,
+  "description": "A browser-local dining menu picker with calendar export",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8080 --directory dist",
+    "check": "node --check dist/app.js && node --check dist/core.mjs",
+    "test": "node --test tests/core.test.mjs"
+  }
+}

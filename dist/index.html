@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Actually Good — Dining worth showing up for</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">ⓐ actually good<sup>®</sup></a
+      ><span>YOUR MENU. YOUR TASTE.</span
+      ><button id="how">How it works ↗</button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">● &nbsp; THE DINING HALL, ON YOUR TERMS</div>
+        <h1>Life’s too short<br />for <em>bad lunch.</em> <small>✳</small></h1>
+        <p>
+          Find the meals you actually like.<br />We’ll make sure they make it to
+          your calendar.
+        </p>
+        <div class="annotation">
+          ↳ A little planning. A lot fewer disappointing meals.
+        </div>
+        <div class="plate" aria-hidden="true">
+          <span>🍛</span><i>worth showing up for.</i>
+        </div>
+      </section>
+      <nav class="steps">
+        <span><b>01</b> Drop your menu</span><i>⟶</i
+        ><span><b>02</b> Pick the good stuff</span><i>⟶</i
+        ><span><b>03</b> Make it a date</span>
+      </nav>
+      <section class="workspace">
+        <div>
+          <div class="eyebrow muted">01 / THE MENU</div>
+          <h2>What’s cooking?</h2>
+          <p class="muted">
+            Upload your dining hall’s menu. We’ll take it from here.
+          </p>
+          <label class="dropzone" id="drop"
+            ><input type="file" id="pdf" accept=".pdf,application/pdf" /><span
+              class="upload-icon"
+              >↥</span
+            ><strong>Drop your menu PDF here</strong
+            ><span>or <u>browse files</u></span
+            ><small
+              >PDF only · Up to 20 MB · Stays in your browser</small
+            ></label
+          >
+          <p class="sample">
+            Just looking around?
+            <button id="sample">Try the campus menu ↗</button>
+          </p>
+          <p id="status" role="status" aria-live="polite"></p>
+          <details>
+            <summary>PDF not reading correctly?</summary>
+            <p>
+              Scanned PDFs need OCR. You can add meals manually below. Always
+              review the dishes, dates, and times before exporting.
+            </p>
+          </details>
+          <div class="privacy">
+            ♧
+            <span
+              ><strong>Your taste is personal.</strong><br />Your menu and picks
+              stay on this device.</span
+            >
+          </div>
+        </div>
+        <aside class="note">
+          <div class="eyebrow">
+            A SMALL UPGRADE TO CAMPUS LIFE <span>✳</span>
+          </div>
+          <h3>
+            The biryani?<br />Yes, please.<br /><span
+              >The mystery soup?<br />We’ll pass.</span
+            >
+          </h3>
+          <p>
+            You decide what “actually good” means.<br />No ratings. No
+            algorithm. Just your taste.
+          </p>
+          <div class="note-bottom">GOOD FOOD. ZERO FOMO. <span>☺</span></div>
+        </aside>
+      </section>
+      <section class="review" id="review">
+        <div class="review-heading">
+          <div>
+            <div class="eyebrow muted">02 / YOUR SHORTLIST</div>
+            <h2>Pick the good stuff.</h2>
+            <p class="muted" id="description">
+              Load a menu to get started, or add a meal yourself.
+            </p>
+          </div>
+          <button id="add" class="outline">＋ Add a meal</button>
+        </div>
+        <div class="schedule">
+          <label>First date<input id="start" type="date" /></label
+          ><label>Last date<input id="end" type="date" /></label
+          ><label>Odd-week Monday<input id="anchor" type="date" /></label
+          ><label
+            >Dining hall<input
+              id="location"
+              placeholder="Main dining hall" /></label
+          ><label>Timezone<select id="timezone"></select></label>
+        </div>
+        <p class="hint">
+          Weekly menus repeat each week. For alternating menus, choose the
+          Monday of a known odd week. Review all extracted dishes and times.
+        </p>
+        <div class="filters">
+          <div id="filters">
+            <button class="active" data-filter="All">All meals</button
+            ><button data-filter="Breakfast">Breakfast</button
+            ><button data-filter="Lunch">Lunch</button
+            ><button data-filter="Snacks">Snacks</button
+            ><button data-filter="Dinner">Dinner</button>
+          </div>
+          <label><input id="only" type="checkbox" /> My picks only</label>
+        </div>
+        <div class="meals" id="meals"></div>
+        <div class="export-bar">
+          <div>
+            <strong
+              ><span id="count">0</span> meals worth showing up for.</strong
+            >
+            <p id="event-count">Select meals to build your calendar.</p>
+          </div>
+          <button id="export" class="primary" disabled>
+            Download calendar ↗
+          </button>
+        </div>
+        <p class="hint">
+          Google Calendar: download, then open
+          <a
+            href="https://calendar.google.com/calendar/u/0/r/settings/export"
+            target="_blank"
+            rel="noopener"
+            >Settings → Import & export</a
+          >
+          and import the .ics file. Or use a meal’s link to add one occurrence.
+          Reimporting may create duplicates.
+        </p>
+      </section>
+      <footer>
+        <a class="brand" href="./">actually good.</a
+        ><span>Less menu scrolling. More meals worth going to.</span
+        ><small>MADE FOR YOUR APPETITE ↗</small>
+      </footer>
+    </main>
+    <dialog id="help">
+      <button id="close">Close ×</button>
+      <h2>Make time for good food.</h2>
+      <p>1. Upload your text-based PDF menu.</p>
+      <p>
+        2. Review the dishes and times. Mark meals “Actually good” or “I’ll
+        pass”.
+      </p>
+      <p>
+        3. Set the date range, timezone, and odd-week Monday. Download and
+        import your calendar, or add individual occurrences to Google Calendar.
+      </p>
+      <p>
+        Your selections are saved in this browser. PDFs are processed locally.
+        Scanned PDFs need OCR first.
+      </p>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
